@@ -211,13 +211,13 @@ cards.forEach((card) => card.addEventListener('click', (event) => {
   const language = card.querySelector('h3').textContent
   const soon = 'soon' in card.dataset
   $('#sheet-title').textContent = language
-  $('.sheet-glyph').innerHTML = card.querySelector('svg').outerHTML.replace('xMaxYMid', 'xMinYMid')
+  $('.sheet-glyph').innerHTML = card.querySelector('.flag').outerHTML
   $('.sheet-note').textContent = soon
     ? 'هذي اللغة تفتح قريب. الحجز بدون دفع، ونراسلك أول ما تجهز.'
     : 'الدورة جاهزة للاشتراك، والباقي ينزل قريب وحجزه بدون دفع.'
   const list = $('.items')
   list.textContent = ''
-  list.appendChild(row('الدورة', 139, card.href, soon ? 'احجز' : 'اشترك', true))
+  list.appendChild(row('الدورة', 199, card.href, soon ? 'احجز' : 'اشترك', true))
   items.forEach((item) => list.appendChild(row(item.dataset.item, item.dataset.sar, reserve(item.dataset.item, language), 'احجز')))
   show('sheet')
 }))
@@ -293,13 +293,3 @@ function showMessage() {
 composer.addEventListener('change', showMessage)
 composer.addEventListener('submit', (event) => event.preventDefault())
 showMessage()
-
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const watcher = new IntersectionObserver((entries) => entries.forEach((entry) => {
-    if (!entry.isIntersecting) return
-    entry.target.classList.add('seen')
-    watcher.unobserve(entry.target)
-  }), { threshold: 0.35 })
-  grid.classList.add('waiting')
-  cards.forEach((card) => watcher.observe(card))
-}
